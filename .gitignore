@@ -1,0 +1,37 @@
+# Rules for the whole project. backend/ and frontend/ have their own files too.
+
+# Secrets. Only the example, without real keys, belongs in Git.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Not part of the app
+/_to_delete/
+/frontend-design/
+/.github/modernize/
+
+# Database dumps and local data
+*.dump
+*.sql.gz
+/pgdata/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.tar.gz
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*~
+
+# macOS and Windows
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini

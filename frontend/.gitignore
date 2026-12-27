@@ -1,0 +1,24 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Packages. Keep package-lock.json in Git.
+node_modules/
+
+# Build output
+dist/
+.vite/
+*.tsbuildinfo
+
+# Tests
+coverage/
+playwright-report/
+test-results/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*

@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/epilogue";
+
+@custom-variant dark (&:is(.dark *));
+
+/* A calm library: stone paper, deep teal, and five colors for the book covers. */
+:root {
+  color-scheme: light;
+  --background: #e4e6de;
+  --foreground: #17282a;
+  --card: #eeefe8;
+  --card-foreground: #17282a;
+  --popover: #eeefe8;
+  --popover-foreground: #17282a;
+  --primary: #1b5c5a;
+  --primary-foreground: #eeefe8;
+  --secondary: #d3dad3;
+  --secondary-foreground: #17282a;
+  --muted: #d3dad3;
+  --muted-foreground: #4b5c5a;
+  --accent: #d3dad3;
+  --accent-foreground: #17282a;
+  --highlight: #a63f22;
+  --destructive: #a12c22;
+  --border: #bfc9c2;
+  --input: #6d7f7b;
+  --ring: #1b5c5a;
+
+  --sidebar: #123537;
+  --sidebar-foreground: #e2e8df;
+  --sidebar-muted: #a5c1ba;
+  --sidebar-accent: #1f4a4b;
+  --sidebar-border: #285556;
+
+  --cover-sky: #7ba7bd;
+  --cover-plum: #8a5674;
+  --cover-coral: #dc6b4a;
+  --cover-marigold: #e0a63c;
+  --cover-teal: #3d8b84;
+  --cover-ink: #17282a;
+  --cover-label: #eeefe8;
+  --cover-paper: #d9ddd4; /* downloaded pictures look the same in dark mode */
+  --cover-deep: #123537;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0f1a1c;
+  --foreground: #e2e8df;
+  --card: #172527;
+  --card-foreground: #e2e8df;
+  --popover: #1d2e30;
+  --popover-foreground: #e2e8df;
+  --primary: #7fcabb;
+  --primary-foreground: #0c2322;
+  --secondary: #22373a;
+  --secondary-foreground: #e2e8df;
+  --muted: #1d2f31;
+  --muted-foreground: #a0b3ad;
+  --accent: #22373a;
+  --accent-foreground: #e2e8df;
+  --highlight: #f29a7a;
+  --destructive: #b8402f;
+  --border: #2b4043;
+  --input: #66807c;
+  --ring: #7fcabb;
+
+  --sidebar: #0a1315;
+  --sidebar-accent: #1a2c2e;
+  --sidebar-border: #1f3335;
+
+  --cover-sky: #6791a6;
+  --cover-plum: #784a65;
+  --cover-coral: #c45c3d;
+  --cover-marigold: #c79132;
+  --cover-teal: #357a74;
+  --cover-label: #e2e8df;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-highlight: var(--highlight);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-cover-ink: var(--cover-ink);
+  --color-cover-label: var(--cover-label);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --shadow-xs: 0 0 #0000;
+  --shadow-book: 0 1px 2px rgb(18 40 42 / 0.12), 0 10px 24px -10px rgb(18 40 42 / 0.35);
+
+  --font-sans: "Epilogue Variable", "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif;
+  --ease-gentle: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --animate-breathe: breathe 6s ease-in-out infinite;
+  --animate-rise: rise 500ms var(--ease-gentle) both;
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground font-sans antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  button:not(:disabled), [role="menuitem"] { cursor: pointer; }
+  ::selection { @apply bg-primary text-primary-foreground; }
+
+  /* Paper grain. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.03;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@layer components {
+  /* A page being read (Uiverse-style loader). */
+  .scanner {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: 18px;
+    height: 24px;
+    overflow: hidden;
+    border: 1px solid var(--input);
+    border-radius: 3px;
+    background: repeating-linear-gradient(transparent 0 3px, var(--border) 3px 4px);
+  }
+  .scanner::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 5px;
+    background: var(--primary);
+    animation: scan 1.4s cubic-bezier(0.6, 0, 0.4, 1) infinite alternate;
+  }
+
+  /* Text that comes from the AI as Markdown. */
+  .prose-answer { overflow-wrap: anywhere; }
+  .prose-answer > * + * { margin-top: 1em; }
+  .prose-answer ul { list-style: disc; padding-left: 1.25em; }
+  .prose-answer ol { list-style: decimal; padding-left: 1.5em; }
+  .prose-answer li + li { margin-top: 0.4em; }
+  .prose-answer li > :is(ul, ol, p) { margin-top: 0.4em; }
+  .prose-answer :is(h1, h2) { font-size: 1.375em; line-height: 1.25; }
+  .prose-answer :is(h3, h4) { font-size: 1.125em; line-height: 1.35; }
+  .prose-answer :is(h1, h2, h3, h4) { font-weight: 600; letter-spacing: -0.015em; }
+  .prose-answer > * + :is(h1, h2) { margin-top: 2em; }
+  .prose-answer > * + :is(h3, h4) { margin-top: 1.5em; }
+  .prose-answer blockquote { border-left: 3px solid var(--highlight); padding-left: 1em; }
+  .prose-answer hr { margin-block: 2em; }
+  .prose-answer code { @apply rounded-sm bg-accent px-1 py-0.5 text-[0.875em]; }
+  .prose-answer pre { @apply overflow-x-auto rounded-lg border bg-muted p-4 text-sm leading-relaxed; }
+  .prose-answer pre code { @apply bg-transparent p-0 text-[1em]; overflow-wrap: normal; }
+  .prose-answer .katex-display { overflow-x: auto; overflow-y: hidden; padding-block: 0.25em; }
+  .prose-answer table { @apply w-full text-left text-[0.9375em]; }
+  .prose-answer :is(th, td) { @apply border-b px-3 py-2 align-top; overflow-wrap: normal; }
+  .prose-answer th { font-weight: 600; }
+}
+
+@keyframes scan { to { transform: translateY(17px); } }
+@keyframes breathe { 50% { transform: translateY(-6px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
