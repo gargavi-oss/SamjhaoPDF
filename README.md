@@ -55,6 +55,12 @@ Email sign-up works without this. For the Google button you need a free client I
 
 While the Google app is in testing mode, only the test users you list there can sign in.
 
+## Like an app on the phone
+
+Open the site in Safari, tap **Share > Add to Home Screen**, and it opens in full screen with its own
+icon. On Android, Chrome offers **Install app** in its menu. The name, icons and start page are in
+`frontend/public/manifest.webmanifest` and `frontend/index.html`.
+
 ## Put it online
 
 The `Dockerfile` builds the frontend and the backend into one server. `render.yaml` tells Render how to

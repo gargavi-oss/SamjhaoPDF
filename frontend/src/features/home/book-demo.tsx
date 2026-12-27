@@ -1,5 +1,5 @@
 import { Fragment, useState } from "react";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
 
 const LANGUAGES = [
@@ -93,15 +93,24 @@ export function BookDemo() {
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 sm:mt-4 sm:gap-3">
         <p className="text-xs text-muted-foreground sm:text-sm">An example of how SamjhaoPDF explains a textbook page.</p>
-        <Tabs value={language} onValueChange={(value) => setLanguage(value as Language)}>
-          <TabsList aria-label="Language of the example">
-            {LANGUAGES.map(([code, name]) => (
-              <TabsTrigger key={code} value={code} className="px-3.5">
-                {name}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
+        <ToggleGroup
+          type="single"
+          spacing={1}
+          aria-label="Language of the example"
+          value={language}
+          onValueChange={(value) => value && setLanguage(value as Language)}
+          className="rounded-md bg-muted p-1"
+        >
+          {LANGUAGES.map(([code, name]) => (
+            <ToggleGroupItem
+              key={code}
+              value={code}
+              className="h-9 px-3.5 text-muted-foreground data-[state=on]:bg-card data-[state=on]:text-foreground"
+            >
+              {name}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
       </div>
     </section>
   );

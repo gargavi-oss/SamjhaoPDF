@@ -13,6 +13,7 @@ import {
 import { LibraryProvider } from "@/features/library/library-context";
 import { QuickSearch } from "./quick-search";
 import { Sidebar } from "./sidebar";
+import { TabBar } from "./tab-bar";
 
 /** Frame of the logged-in app: a sidebar, or a menu button on small screens. */
 export default function AppLayout() {
@@ -31,7 +32,7 @@ export default function AppLayout() {
           <Sidebar onSearch={openSearch} />
         </div>
 
-        <div className="flex h-16 shrink-0 items-center gap-1 border-b px-3 lg:hidden">
+        <div className="flex h-[calc(4rem+env(safe-area-inset-top))] shrink-0 items-center gap-1 border-b px-3 pt-[env(safe-area-inset-top)] lg:hidden">
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" aria-label="Menu">
@@ -56,6 +57,7 @@ export default function AppLayout() {
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
           <Outlet />
         </div>
+        <TabBar />
       </div>
       <QuickSearch open={searchOpen} onOpenChange={setSearchOpen} />
     </LibraryProvider>

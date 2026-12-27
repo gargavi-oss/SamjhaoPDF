@@ -69,10 +69,9 @@ function OpenDeck({ deck }: { deck: api.Deck }) {
     return () => document.removeEventListener("keydown", onKey);
   });
 
-  async function download(image: Promise<void>) {
+  async function download(image: Promise<boolean>) {
     try {
-      await image;
-      toast.success("PNG downloaded");
+      if (await image) toast.success("Picture saved");
     } catch {
       toast.error("The picture couldn't be made. Try again.");
     }

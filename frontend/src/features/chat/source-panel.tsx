@@ -32,7 +32,7 @@ export function SourcePanel({ page, onClose }: Props) {
   }
   return (
     <Sheet open onOpenChange={(open) => !open && onClose()}>
-      <SheetContent className="w-full overflow-y-auto p-6 sm:max-w-md">
+      <SheetContent className="w-full overflow-y-auto p-6 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:max-w-md">
         <SheetTitle className="sr-only">Page {page.page}</SheetTitle>
         <SheetDescription className="sr-only">Passages used in the answer</SheetDescription>
         <Passages page={page} />

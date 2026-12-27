@@ -2,6 +2,7 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from starlette.middleware.gzip import GZipMiddleware
 
 from .container import Container
 from .frontend import FrontendFiles
@@ -45,5 +46,6 @@ def create_app(container: Container) -> FastAPI:
         return {"status": "ok"}
 
     if container.settings.frontend_dir:
-        app.mount("/", FrontendFiles(container.settings.frontend_dir))  # last: /api comes first
+        files = FrontendFiles(container.settings.frontend_dir)
+        app.mount("/", GZipMiddleware(files))  # last: /api comes first
     return app

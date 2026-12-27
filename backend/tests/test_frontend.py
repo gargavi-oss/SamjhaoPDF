@@ -27,3 +27,9 @@ def test_files_and_the_api_keep_working(browser):
     assert browser.get("/api/health").json() == {"status": "ok"}
     assert browser.get("/api/documents").status_code == 401
     assert browser.get("/api/nothing").status_code == 404
+
+
+def test_the_app_can_be_added_to_the_home_screen(browser, tmp_path):
+    (tmp_path / "manifest.webmanifest").write_text("{}")
+    response = browser.get("/manifest.webmanifest")
+    assert response.headers["content-type"].startswith("application/manifest+json")

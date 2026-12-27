@@ -63,7 +63,7 @@ export function Sidebar({ onSearch, onNavigate }: Props) {
           </div>
         </nav>
       )}
-      <div className="mt-auto border-t border-sidebar-border p-3">
+      <div className="mt-auto border-t border-sidebar-border p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <UsageMeter />
         <UserMenu onNavigate={onNavigate} />
       </div>

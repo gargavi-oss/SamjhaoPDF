@@ -59,12 +59,12 @@ function OpenDocument({ doc }: { doc: Doc }) {
       >
         <main>
           <header className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b px-3 py-3 sm:px-6">
-            <Button variant="ghost" size="icon" asChild className="hidden sm:inline-flex">
+            <Button variant="ghost" size="icon" asChild>
               <Link to="/documents" aria-label="Library" title="Library">
                 <ArrowLeft />
               </Link>
             </Button>
-            <div className="min-w-0 flex-1 basis-40 pl-2 sm:pl-0">
+            <div className="min-w-0 flex-1 basis-32">
               <h1 className="truncate text-lg leading-tight font-bold tracking-tight">{title}</h1>
               <p className="text-sm text-muted-foreground">{pageCount(doc.page_count)}</p>
             </div>

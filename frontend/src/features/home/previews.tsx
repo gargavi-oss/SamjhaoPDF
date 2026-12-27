@@ -14,7 +14,7 @@ interface PreviewProps {
 function Preview({ label, className, children }: PreviewProps) {
   return (
     <div role="img" aria-label={label} className={cn("rounded-xl border bg-card p-4 text-sm sm:rounded-2xl sm:p-7 sm:text-base", className)}>
-      {children}
+      <div aria-hidden>{children}</div>
     </div>
   );
 }

@@ -167,14 +167,32 @@ async function drawCard(deck: Deck, index: number): Promise<HTMLCanvasElement> {
   return pen.canvas;
 }
 
-async function save(canvas: HTMLCanvasElement, name: string) {
+const isHomeScreenApp = () => window.matchMedia("(display-mode: standalone)").matches;
+
+/** Gives the picture to the user. False if they closed the share menu. */
+async function save(canvas: HTMLCanvasElement, name: string): Promise<boolean> {
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
   if (!blob) throw new Error("No picture");
+  const filename = `${name.replace(/[\\/:*?"<>|]+/g, " ").trim() || "Flashcards"}.png`;
+
+  // An app on the home screen has no downloads. Its share menu can save the picture to the photos.
+  const file = new File([blob], filename, { type: "image/png" });
+  if (isHomeScreenApp() && navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file] });
+      return true;
+    } catch (e) {
+      if ((e as Error).name === "AbortError") return false;
+      // Not allowed right now: use a normal download.
+    }
+  }
+
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
-  link.download = `${name.replace(/[\\/:*?"<>|]+/g, " ").trim() || "Flashcards"}.png`;
+  link.download = filename;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
+  return true;
 }
 
 export const downloadDeck = async (deck: Deck) =>
