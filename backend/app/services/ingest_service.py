@@ -69,11 +69,17 @@ class IngestWorker:
             try:
                 self._new_work.clear()
                 if not self.process_next():
-                    self._new_work.wait(timeout=30)
+                    self._new_work.wait(timeout=self._idle_seconds())
             except Exception:  # for example, the database is restarting
                 if not self._stopping.is_set():
                     logger.exception("The PDF worker had a problem. Trying again in 10 seconds.")
                     self._stopping.wait(10)
+
+    def _idle_seconds(self) -> float:
+        """New PDFs wake the worker, so it doesn't have to ask the database all the time. That lets
+        databases that sleep when nobody uses them, such as Neon, fall asleep."""
+        until_next_try = self._index_again_at - time.monotonic()
+        return max(1, until_next_try) if until_next_try > 0 else 60 * 60
 
     def process_next(self) -> bool:
         """One PDF to read, or one batch to index. False if there is nothing to do now."""

@@ -1,0 +1,21 @@
+# Lets Render set everything up: New > Blueprint > choose this repository.
+services:
+  - type: web
+    name: samjhaopdf
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      # Render asks for these. They never belong in Git.
+      - key: DATABASE_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      # All users share one free AI key, so each of them gets a small part.
+      - key: QUESTIONS_PER_DAY
+        value: 30
+      - key: PDF_LIMIT
+        value: 50

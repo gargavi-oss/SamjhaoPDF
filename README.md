@@ -55,6 +55,25 @@ Email sign-up works without this. For the Google button you need a free client I
 
 While the Google app is in testing mode, only the test users you list there can sign in.
 
+## Put it online
+
+The `Dockerfile` builds the frontend and the backend into one server. `render.yaml` tells Render how to
+run it. Both hosts below have a free plan.
+
+1. **Database:** create a project on https://neon.com in the Singapore region. Choose **Connect**, turn
+   **Connection pooling** off, and copy the connection string.
+2. **Code:** push everything to GitHub.
+3. **App:** on https://render.com, choose **New > Blueprint** and pick the repository. Render asks for:
+   - `DATABASE_URL`: the string from Neon
+   - `LLM_API_KEY`: your Gemini key
+   - `GOOGLE_CLIENT_ID`: the same as in your `.env`
+4. **Google sign-in:** add the new address, such as `https://samjhaopdf.onrender.com`, to the
+   **Authorized JavaScript origins** of your client ID. Under **Audience**, publish the app so that
+   everyone can sign in.
+
+Every push to GitHub then updates the site. On Render's free plan, the app sleeps after 15 quiet
+minutes, and the next visitor waits about a minute.
+
 ## Accounts
 
 - Every document belongs to one user, and every query for documents checks the owner.
@@ -140,6 +159,7 @@ flowchart LR
 | `routes/`, `controllers/`, `schemas/` | URLs, request handling, and the shape of input and output |
 | `middleware/` | Error messages and request logging |
 | `utils/` | Small helpers: splitting text, passwords, rate limits |
+| `frontend.py` | Serves the built frontend when the app is online |
 | `container.py` | Builds every object and connects them |
 | `dependencies.py` | What a controller can ask for, such as the logged-in user |
 
@@ -148,7 +168,8 @@ flowchart LR
 | Pattern | Where | What it gives you |
 | --- | --- | --- |
 | Ports and adapters | `domain/ports.py` | Change the AI provider or database without touching the logic |
-| Dependency injection | `container.py` | Every class gets what it needs from outside, so tests can pass in fakes |
+| Dependency injection | `frontend.py` | Serves the built frontend when the app is online |
+| `container.py` | Every class gets what it needs from outside, so tests can pass in fakes |
 | Repository | `db/*_repository.py` | SQL in one place, always limited to one user |
 | Adapter | `integrations/ai.py` | Provider errors become the app's own errors |
 | Decorator | `ChatWithBackup` in `integrations/ai.py` | A second model steps in when the first is busy |
@@ -230,4 +251,5 @@ total below its daily limit, which you can see at https://aistudio.google.com/ra
 - PDFs uploaded before the knowledge base keep their old text. Delete and upload them again to use
   the better reading.
 - There are no payments yet, so there is only a free plan.
-- Before putting it online: read `privacy-page.tsx` and change it to fit you, add terms, use https, set `COOKIE_SECURE=true`, and change the database password.
+- Before putting it online: read `privacy-page.tsx` and change it to fit you, add terms, and use https with
+  `COOKIE_SECURE=true` (the `Dockerfile` already sets it).

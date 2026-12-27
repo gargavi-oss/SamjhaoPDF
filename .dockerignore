@@ -1,0 +1,13 @@
+# Never copy secrets or local files into the container.
+**/.env
+**/.env.*
+**/.venv
+**/node_modules
+**/dist
+**/__pycache__
+**/.*_cache
+.git
+.github
+_to_delete
+frontend-design
+**/.DS_Store

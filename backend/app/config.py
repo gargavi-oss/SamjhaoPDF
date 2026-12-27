@@ -27,6 +27,8 @@ class Settings(BaseSettings):
     cookie_secure: bool = False  # True when the site runs on https
     session_days: int = 30
 
+    frontend_dir: str = ""  # the built frontend, if this server also has to serve it
+
     passage_size: int = 1200  # characters
     passage_overlap: int = 200
     whole_document_chars: int = 48_000  # PDFs up to this size are read whole, without a search

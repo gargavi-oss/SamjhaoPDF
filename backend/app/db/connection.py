@@ -12,7 +12,11 @@ T = TypeVar("T")
 
 def create_pool(url: str) -> ConnectionPool:
     return ConnectionPool(
-        url, open=False, kwargs={"row_factory": dict_row}, configure=register_vector
+        url,
+        open=False,
+        kwargs={"row_factory": dict_row},
+        configure=register_vector,
+        check=ConnectionPool.check_connection,  # a hosted database may have closed it meanwhile
     )
 
 

@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from .container import Container
+from .frontend import FrontendFiles
 from .middleware.error_handler import register_error_handlers
 from .middleware.request_logger import log_requests
 from .routes import (
@@ -37,4 +38,12 @@ def create_app(container: Container) -> FastAPI:
     app.include_router(lesson_routes.router, prefix="/api/documents", tags=["lessons"])
     app.include_router(library_routes.router, prefix="/api/library", tags=["library"])
     app.include_router(flashcard_routes.router, prefix="/api/flashcards", tags=["flashcards"])
+
+    @app.get("/api/health", include_in_schema=False)
+    def health() -> dict:
+        """For the host, to see that the app runs. It doesn't wake up the database."""
+        return {"status": "ok"}
+
+    if container.settings.frontend_dir:
+        app.mount("/", FrontendFiles(container.settings.frontend_dir))  # last: /api comes first
     return app
