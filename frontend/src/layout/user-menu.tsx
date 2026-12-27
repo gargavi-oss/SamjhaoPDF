@@ -29,7 +29,7 @@ export function UserMenu({ onNavigate }: { onNavigate?: () => void }) {
     <div className="grid min-w-0 flex-1 gap-2">
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" className="w-full justify-between px-3 font-medium text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground dark:hover:bg-sidebar-accent">
+          <Button variant="ghost" className="w-full justify-between px-3 font-medium text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground">
             <span className="truncate">{user?.name}</span>
             <ChevronsUpDown className="text-sidebar-muted" />
           </Button>

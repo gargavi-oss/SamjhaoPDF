@@ -2,7 +2,6 @@ import { Menu } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { Logo } from "@/components/logo";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -11,7 +10,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/features/auth/auth-context";
-import { useTheme } from "@/lib/theme";
 
 const LINKS = [
   ["/#how", "How it works"],
@@ -38,25 +36,24 @@ export function SiteHeader() {
         data-scrolled={scrolled}
         className="group sticky top-0 z-40 px-2 pt-3 sm:px-4"
       >
-        <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-3 sm:px-4 md:grid min-[75rem]:px-8 md:grid-cols-[1fr_auto_1fr]">
+        <div className="relative flex h-20 items-center justify-between gap-3 px-3 sm:gap-6 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-10 lg:px-8">
           <div
             aria-hidden
             className="absolute inset-0 -z-10 rounded-2xl border bg-background/75 opacity-0 shadow-book backdrop-blur-xl backdrop-saturate-150 transition-opacity duration-300 ease-gentle group-data-[scrolled=true]:opacity-100"
           />
           <Logo className="justify-self-start" />
-          <nav aria-label="Main" className="hidden md:flex">
+          <nav aria-label="Main" className="hidden gap-4 lg:flex xl:gap-8">
             {LINKS.map(([to, label]) => (
               <a
                 key={to}
                 href={to}
-                className="flex h-11 items-center rounded-md px-3 text-sm font-medium whitespace-nowrap outline-none hover:bg-foreground/7 focus-visible:ring-[3px] focus-visible:ring-ring/50 lg:px-5"
+                className="flex h-11 items-center rounded-md px-4 text-[0.9375rem] font-medium whitespace-nowrap outline-none hover:bg-foreground/7 focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
                 {label}
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-1 justify-self-end sm:gap-2">
-            <ThemeToggle className="hidden hover:bg-foreground/7 md:inline-flex" />
+          <div className="flex items-center gap-1 justify-self-end sm:gap-4">
             {!loading &&
               (user ? (
                 <Button asChild>
@@ -64,7 +61,7 @@ export function SiteHeader() {
                 </Button>
               ) : (
                 <>
-                  <Button variant="ghost" asChild className="hidden hover:bg-foreground/7 md:inline-flex">
+                  <Button variant="ghost" asChild className="hidden hover:bg-foreground/7 lg:inline-flex">
                     <Link to="/login">Log in</Link>
                   </Button>
                   <Button asChild>
@@ -82,11 +79,10 @@ export function SiteHeader() {
 
 /** Everything that doesn't fit in the bar on a phone. */
 function SmallMenu({ loggedOut }: { loggedOut: boolean }) {
-  const { dark, toggle } = useTheme();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Menu" className="md:hidden">
+        <Button variant="ghost" size="icon" aria-label="Menu" className="lg:hidden">
           <Menu />
         </Button>
       </DropdownMenuTrigger>
@@ -101,7 +97,6 @@ function SmallMenu({ loggedOut }: { loggedOut: boolean }) {
             <a href={to}>{label}</a>
           </DropdownMenuItem>
         ))}
-        <DropdownMenuItem onSelect={toggle}>{dark ? "Light mode" : "Dark mode"}</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

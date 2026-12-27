@@ -180,7 +180,8 @@ python -m pytest
 
 In a feature, hooks such as `use-conversation.ts` hold the logic and components only draw it.
 
-Colors (light and dark) and fonts are at the top of `index.css`. `book-cover.tsx` draws the covers. The
+Colors and fonts are at the top of `index.css`. `book-cover.tsx` draws the covers. The
+photos are free ones from Unsplash and load from its server; `lib/photos.ts` lists them. The
 sample that new users can try is `frontend/public/sample.pdf`. `components.json` is set up for the shadcn
 command, so you can add more components, including Aceternity's:
 

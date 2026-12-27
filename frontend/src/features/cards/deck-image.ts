@@ -6,7 +6,7 @@ const WIDTH = 1600;
 const MARGIN = 80;
 const GAP = 40;
 const PAD = 44;
-const COVERS = ["teal", "coral", "sky", "marigold", "plum"];
+const COVERS = ["blue", "amber", "navy", "sky", "teal"];
 
 interface Style {
   size: number;

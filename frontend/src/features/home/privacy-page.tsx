@@ -14,7 +14,7 @@ const SECTIONS = [
   ["Who can see it", "No other user can see your PDFs or chats. The people who run this site have access to its database."],
   [
     "Cookies",
-    "One cookie keeps you logged in. Your browser also remembers light or dark mode, your language and how you view your library. There is no advertising or tracking.",
+    "One cookie keeps you logged in. Your browser also remembers your language and how you view your library. There is no advertising or tracking. The photos on this site load from Unsplash, which can see your IP address.",
   ],
   [
     "Deleting",

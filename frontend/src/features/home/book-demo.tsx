@@ -47,7 +47,7 @@ export function BookDemo() {
 
   return (
     <section aria-label="Example">
-      <div className="rounded-3xl bg-(--cover-teal) p-2.5 shadow-book sm:p-4">
+      <div className="rounded-3xl bg-(--cover-blue) p-2.5 shadow-book sm:p-4">
         <div className="grid overflow-hidden rounded-[22px] bg-cover-label text-cover-ink md:grid-cols-2">
           <div className="relative bg-black/5 p-6 pb-14 sm:p-10 sm:pb-16 md:border-r md:border-black/15">
             <h2 className="mb-5 text-sm font-semibold">In the textbook</h2>
@@ -57,7 +57,7 @@ export function BookDemo() {
                 <span
                   className={cn(
                     "box-decoration-clone rounded-sm py-0.5 transition-colors duration-300",
-                    i === active && "bg-(--cover-marigold)/40",
+                    i === active && "bg-(--cover-amber)/45",
                   )}
                 >
                   {part.original}
@@ -79,8 +79,8 @@ export function BookDemo() {
                     onPointerEnter={() => setActive(i)}
                     onFocus={() => setActive(i)}
                     className={cn(
-                      "w-full rounded-lg px-4 py-3.5 text-left text-lg leading-snug font-medium outline-none transition-colors duration-300 focus-visible:ring-[3px] focus-visible:ring-(--cover-teal)",
-                      i === active && "bg-(--cover-marigold)/40",
+                      "w-full rounded-lg px-4 py-3.5 text-left text-lg leading-snug font-medium outline-none transition-colors duration-300 focus-visible:ring-[3px] focus-visible:ring-(--cover-blue)",
+                      i === active && "bg-(--cover-amber)/45",
                     )}
                   >
                     {part.plain[language]}

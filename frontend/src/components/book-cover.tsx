@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-const COLORS = ["teal", "coral", "sky", "marigold", "plum"] as const;
+const COLORS = ["blue", "amber", "navy", "sky", "teal"] as const;
 
 // Simple shapes that grow or repeat. They take the color of the cover, lighter or darker.
 const ART: ReactNode[] = [
@@ -81,7 +81,7 @@ export function BookCover({ title, seed, footer, className, children }: Props) {
     <div
       style={coverStyle(seed)}
       className={cn(
-        "@container relative aspect-[3/4] overflow-hidden rounded-l-sm rounded-r-xl shadow-book",
+        "@container relative aspect-[3/4] overflow-hidden rounded-l-sm rounded-r-xl shadow-book ring-1 ring-foreground/5",
         className,
       )}
     >

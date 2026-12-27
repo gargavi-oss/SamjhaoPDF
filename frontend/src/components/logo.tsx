@@ -12,8 +12,8 @@ export function Logo({ to = "/", className }: { to?: string; className?: string 
     >
       {/* An open book that is also a pair of leaves. */}
       <svg viewBox="0 0 28 24" className="h-7 shrink-0" aria-hidden>
-        <path fill="var(--cover-coral)" d="M14 23C14 11 9 4 0 3c0 11 5 19 14 20z" />
-        <path fill="var(--cover-teal)" d="M14 23C14 11 19 4 28 3c0 11-5 19-14 20z" />
+        <path fill="var(--cover-amber)" d="M14 23C14 11 9 4 0 3c0 11 5 19 14 20z" />
+        <path fill="var(--cover-blue)" d="M14 23C14 11 19 4 28 3c0 11-5 19-14 20z" />
       </svg>
       <span className="grid leading-none">
         SamjhaoPDF

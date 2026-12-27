@@ -27,7 +27,7 @@ export function ContinueCard({ doc }: { doc: Doc }) {
           <Progress
             value={(100 * doc.lessons_done) / doc.lessons_total}
             aria-label="Lessons done"
-            className="h-2 bg-sidebar-accent [&>*]:bg-(--cover-marigold)"
+            className="h-2 bg-sidebar-accent [&>*]:bg-(--cover-amber)"
           />
           <span className="shrink-0 tabular-nums">
             {doc.lessons_done} of {doc.lessons_total}

@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { BookCover } from "@/components/book-cover";
+import { Photo } from "@/components/photo";
 import {
   Accordion,
   AccordionContent,
@@ -10,18 +10,18 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/features/auth/auth-context";
+import type { PhotoName } from "@/lib/photos";
 import { usePageTitle } from "@/lib/use-page-title";
 import { cn } from "@/lib/utils";
 import { BookDemo } from "./book-demo";
-import { CitedPreview, LessonsPreview, MissingPreview } from "./previews";
+import { CitedPreview, LessonPathPreview, LessonsPreview, MissingPreview } from "./previews";
 import { SiteFrame } from "./site-frame";
 
-// What people can add. The numbers pick the color and picture of the cover.
-const USES: [title: string, text: string, seed: number][] = [
-  ["Textbook chapters", "Get through a hard chapter, one lesson at a time.", 1],
-  ["Lecture notes", "Turn a pile of slides into something you can revise.", 2],
-  ["Research papers", "Find out what they did, and why it matters.", 13],
-  ["Contracts", "Read what you sign in everyday words.", 4],
+const USES: [title: string, text: string, photo: PhotoName][] = [
+  ["Textbook chapters", "Get through a hard chapter, one lesson at a time.", "openBooks"],
+  ["Lecture notes", "Turn a pile of slides into something you can revise.", "notebook"],
+  ["Research papers", "Find out what they did, and why it matters.", "papers"],
+  ["Contracts", "Read what you sign in everyday words.", "contract"],
 ];
 
 const QUESTIONS = [
@@ -65,34 +65,52 @@ export function HomePage() {
   return (
     <SiteFrame>
       <main>
-        <section className="mx-auto max-w-6xl px-5 pt-10 pb-20 sm:px-8 sm:pt-16 sm:pb-28">
-          <h1 className="max-w-4xl text-5xl leading-[1.04] font-bold tracking-tighter sm:text-7xl">
-            Any PDF, explained by your own teacher
-          </h1>
-          <div className="mt-7 mb-12 flex flex-wrap items-center justify-between gap-x-12 gap-y-7">
-            <p className="max-w-xl text-lg text-muted-foreground sm:text-xl">
+        <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-10 pb-20 sm:px-11 sm:pt-14 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pb-28">
+          <div>
+            <h1 className="text-5xl leading-[1.05] font-bold tracking-tighter sm:text-6xl xl:text-7xl">
+              Any PDF, explained by your own teacher
+            </h1>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground sm:text-xl">
               SamjhaoPDF turns your textbooks, notes and papers into lessons in simple words, answers your
               questions, and always shows you the page.
             </p>
-            {start()}
+            {start("mt-9")}
           </div>
+          <div className="relative sm:pb-10 sm:pl-10 lg:pl-0">
+            <Photo
+              name="readingDesk"
+              alt="An open book next to glasses and a cup of coffee"
+              sizes="(min-width: 1024px) 32rem, 100vw"
+              eager
+              className="aspect-[4/3] rounded-3xl shadow-book lg:aspect-[6/7]"
+              imageClassName="object-[60%_50%]"
+            />
+            <LessonPathPreview className="absolute bottom-0 left-0 hidden w-72 animate-breathe sm:block lg:-left-12" />
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-11 sm:pb-28">
+          <h2 className="mb-10 max-w-2xl text-3xl font-bold tracking-tight sm:text-5xl">
+            From textbook language to yours
+          </h2>
           <BookDemo />
         </section>
 
         <section className="bg-sidebar text-sidebar-foreground">
-          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-11 sm:py-28">
             <h2 className="mb-12 max-w-2xl text-3xl font-bold tracking-tight sm:text-5xl">
               For everything you have to read
             </h2>
-            <ul className="grid grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-8 lg:grid-cols-4">
-              {USES.map(([title, text, seed]) => (
+            <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+              {USES.map(([title, text, photo]) => (
                 <li key={title}>
-                  <BookCover
-                    title={title}
-                    seed={seed}
-                    className="transition-transform duration-500 ease-gentle hover:-translate-y-2"
+                  <Photo
+                    name={photo}
+                    sizes="(min-width: 1024px) 16rem, (min-width: 640px) 50vw, 100vw"
+                    className="aspect-[4/3] rounded-2xl lg:aspect-[4/5]"
                   />
-                  <p className="mt-5 text-sidebar-muted">{text}</p>
+                  <h3 className="mt-5 text-xl font-bold tracking-tight">{title}</h3>
+                  <p className="mt-1.5 text-sidebar-muted">{text}</p>
                 </li>
               ))}
             </ul>
@@ -150,6 +168,22 @@ export function HomePage() {
             ))}
           </Accordion>
         </Band>
+
+        <div className="mx-auto max-w-6xl px-5 pb-20 sm:px-11 sm:pb-28">
+          <Photo
+            name="mountains"
+            sizes="(min-width: 1152px) 66rem, 100vw"
+            className="rounded-3xl bg-(--cover-navy)"
+            imageClassName="object-[50%_72%]"
+          >
+            <div className="bg-linear-to-r from-cover-ink/85 via-cover-ink/60 to-cover-ink/20 px-7 py-16 text-cover-label sm:px-14 sm:py-24">
+              <h2 className="max-w-lg text-4xl leading-tight font-bold tracking-tight sm:text-5xl">
+                Understand your next PDF today
+              </h2>
+              {start("mt-8 bg-cover-label text-cover-ink hover:bg-cover-label/85")}
+            </div>
+          </Photo>
+        </div>
       </main>
     </SiteFrame>
   );
@@ -157,7 +191,7 @@ export function HomePage() {
 
 function Band({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16 sm:px-8 sm:py-24">
+    <section id={id} className="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 sm:px-11 sm:py-24">
       <h2 className="mb-10 text-3xl font-bold tracking-tight sm:mb-14 sm:text-5xl">{title}</h2>
       {children}
     </section>

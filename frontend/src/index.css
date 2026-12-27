@@ -2,80 +2,46 @@
 @import "tw-animate-css";
 @import "@fontsource-variable/epilogue";
 
+/* There is only a light look. This keeps the dark styles in the shadcn/ui components switched off. */
 @custom-variant dark (&:is(.dark *));
 
-/* A calm library: stone paper, deep teal, and five colors for the book covers. */
+/* Pale Sky #bdd4e7 and its blue family, from almost white to navy, with a clear blue for buttons and one
+   warm color, amber, for progress and highlights. */
 :root {
   color-scheme: light;
-  --background: #e4e6de;
-  --foreground: #17282a;
-  --card: #eeefe8;
-  --card-foreground: #17282a;
-  --popover: #eeefe8;
-  --popover-foreground: #17282a;
-  --primary: #1b5c5a;
-  --primary-foreground: #eeefe8;
-  --secondary: #d3dad3;
-  --secondary-foreground: #17282a;
-  --muted: #d3dad3;
-  --muted-foreground: #4b5c5a;
-  --accent: #d3dad3;
-  --accent-foreground: #17282a;
-  --highlight: #a63f22;
-  --destructive: #a12c22;
-  --border: #bfc9c2;
-  --input: #6d7f7b;
-  --ring: #1b5c5a;
-
-  --sidebar: #123537;
-  --sidebar-foreground: #e2e8df;
-  --sidebar-muted: #a5c1ba;
-  --sidebar-accent: #1f4a4b;
-  --sidebar-border: #285556;
-
-  --cover-sky: #7ba7bd;
-  --cover-plum: #8a5674;
-  --cover-coral: #dc6b4a;
-  --cover-marigold: #e0a63c;
-  --cover-teal: #3d8b84;
-  --cover-ink: #17282a;
-  --cover-label: #eeefe8;
-  --cover-paper: #d9ddd4; /* downloaded pictures look the same in dark mode */
-  --cover-deep: #123537;
-}
-
-.dark {
-  color-scheme: dark;
-  --background: #0f1a1c;
-  --foreground: #e2e8df;
-  --card: #172527;
-  --card-foreground: #e2e8df;
-  --popover: #1d2e30;
-  --popover-foreground: #e2e8df;
-  --primary: #7fcabb;
-  --primary-foreground: #0c2322;
-  --secondary: #22373a;
-  --secondary-foreground: #e2e8df;
-  --muted: #1d2f31;
-  --muted-foreground: #a0b3ad;
-  --accent: #22373a;
-  --accent-foreground: #e2e8df;
-  --highlight: #f29a7a;
-  --destructive: #b8402f;
-  --border: #2b4043;
-  --input: #66807c;
-  --ring: #7fcabb;
-
-  --sidebar: #0a1315;
-  --sidebar-accent: #1a2c2e;
-  --sidebar-border: #1f3335;
-
-  --cover-sky: #6791a6;
-  --cover-plum: #784a65;
-  --cover-coral: #c45c3d;
-  --cover-marigold: #c79132;
-  --cover-teal: #357a74;
-  --cover-label: #e2e8df;
+  --background: #f2f7fd;
+  --foreground: #14213d;
+  --card: #fbfdff;
+  --card-foreground: #14213d;
+  --popover: #fbfdff;
+  --popover-foreground: #14213d;
+  --primary: #2459c9;
+  --primary-foreground: #f5f9ff;
+  --secondary: #d5e5f8;
+  --secondary-foreground: #14213d;
+  --muted: #e0ebf8;
+  --muted-foreground: #465777;
+  --accent: #d5e5f8;
+  --accent-foreground: #14213d;
+  --highlight: #b04a12;
+  --destructive: #b3261e;
+  --border: #bdd4e7;
+  --input: #6d85a8;
+  --ring: #2459c9;
+  --sidebar: #15264d;
+  --sidebar-foreground: #eaf2fd;
+  --sidebar-muted: #aac4ec;
+  --sidebar-accent: #243a6c;
+  --sidebar-border: #2c4579;
+  --cover-blue: #5b8def;
+  --cover-sky: #8ecbf2;
+  --cover-teal: #2f9c95;
+  --cover-amber: #f0a04b;
+  --cover-navy: #2a4488;
+  --cover-ink: #14213d;
+  --cover-label: #fbfdff;
+  --cover-paper: #dbe9f8;
+  --cover-deep: #15264d;
 }
 
 @theme inline {
@@ -113,7 +79,7 @@
   --radius-2xl: 24px;
   --radius-3xl: 32px;
   --shadow-xs: 0 0 #0000;
-  --shadow-book: 0 1px 2px rgb(18 40 42 / 0.12), 0 10px 24px -10px rgb(18 40 42 / 0.35);
+  --shadow-book: 0 1px 2px rgb(20 33 77 / 0.12), 0 10px 24px -10px rgb(20 33 77 / 0.35);
 
   --font-sans: "Epilogue Variable", "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif;
   --ease-gentle: cubic-bezier(0.22, 0.8, 0.3, 1);
@@ -142,6 +108,13 @@
 }
 
 @layer components {
+  /* Morning sky behind the top of the home page. */
+  .sky {
+    background:
+      radial-gradient(60rem 34rem at 88% 0%, color-mix(in oklab, var(--cover-sky) 60%, transparent), transparent 70%),
+      radial-gradient(44rem 30rem at 8% 0%, color-mix(in oklab, var(--cover-amber) 24%, transparent), transparent 70%);
+  }
+
   /* A page being read (Uiverse-style loader). */
   .scanner {
     position: relative;

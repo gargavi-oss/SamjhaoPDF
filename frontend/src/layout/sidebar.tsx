@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { NavLink, useLocation, useParams } from "react-router";
 import { BookSpine } from "@/components/book-cover";
 import { Logo } from "@/components/logo";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { useLibrary } from "@/features/library/library-context";
 import { cn, titleFrom } from "@/lib/utils";
 import { UsageMeter } from "./usage-meter";
@@ -66,10 +65,7 @@ export function Sidebar({ onSearch, onNavigate }: Props) {
       )}
       <div className="mt-auto border-t border-sidebar-border p-3">
         <UsageMeter />
-        <div className="flex items-center gap-1">
-          <UserMenu onNavigate={onNavigate} />
-          <ThemeToggle className="text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground dark:hover:bg-sidebar-accent" />
-        </div>
+        <UserMenu onNavigate={onNavigate} />
       </div>
     </div>
   );

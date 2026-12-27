@@ -1,8 +1,7 @@
 import { type FormEvent, type ReactNode, useState } from "react";
-import { BookCover } from "@/components/book-cover";
 import { FormError } from "@/components/form-error";
 import { Logo } from "@/components/logo";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { Photo } from "@/components/photo";
 import { Button } from "@/components/ui/button";
 import * as api from "@/lib/api";
 import { usePageTitle } from "@/lib/use-page-title";
@@ -44,9 +43,8 @@ export function AuthForm({ title, action, submit, footer, children }: Props) {
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1fr_1.1fr]">
       <div className="flex flex-col">
-        <header className="flex items-center justify-between px-5 py-5 sm:px-10">
+        <header className="flex px-5 py-5 sm:px-10">
           <Logo />
-          <ThemeToggle />
         </header>
         <main className="mx-auto my-auto w-full max-w-md px-5 py-10 sm:px-8">
           <h1 className="text-4xl font-bold tracking-tight">{title}</h1>
@@ -64,15 +62,20 @@ export function AuthForm({ title, action, submit, footer, children }: Props) {
           </form>
         </main>
       </div>
-      <aside className="m-3 hidden flex-col justify-between overflow-hidden rounded-3xl bg-sidebar p-12 text-sidebar-foreground lg:flex">
-        <div aria-hidden className="mx-auto grid w-full max-w-md grid-cols-3 items-end gap-6 pt-[12vh]">
-          <BookCover title="Your notes" seed={2} className="animate-breathe [animation-delay:-2s]" />
-          <BookCover title="Your textbook" seed={1} className="mb-10 animate-breathe" />
-          <BookCover title="Your papers" seed={3} className="animate-breathe [animation-delay:-4s]" />
-        </div>
-        <p className="max-w-lg text-balance text-4xl leading-tight font-bold tracking-tight">
-          Learn from the PDFs you already have, one lesson at a time.
-        </p>
+      <aside className="hidden p-3 lg:block">
+        <Photo
+          name="library"
+          sizes="55vw"
+          eager
+          className="flex h-full items-end rounded-3xl"
+          imageClassName="object-[35%_50%]"
+        >
+          <div className="w-full bg-linear-to-t from-cover-ink/90 to-transparent px-12 pt-40 pb-12 text-cover-label">
+            <p className="max-w-lg text-4xl leading-tight font-bold tracking-tight text-balance">
+              Learn from the PDFs you already have, one lesson at a time.
+            </p>
+          </div>
+        </Photo>
       </aside>
     </div>
   );
