@@ -20,15 +20,15 @@ export function NotReady({ doc }: { doc: Doc }) {
   }
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-col items-start gap-8 py-6 sm:flex-row sm:items-center sm:gap-12 sm:py-16">
+    <div className="mx-auto flex max-w-2xl flex-col items-start gap-5 py-4 sm:gap-8 sm:flex-row sm:items-center sm:gap-12 sm:py-16">
       <BookCover
         title={titleFrom(doc.filename)}
         seed={doc.id}
         footer={pageCount(doc.page_count)}
-        className={failed ? "w-44 shrink-0 grayscale" : "w-44 shrink-0 animate-breathe"}
+        className={failed ? "w-28 shrink-0 grayscale sm:w-44" : "w-28 shrink-0 animate-breathe sm:w-44"}
       />
       <div className="w-full">
-        <h2 className="text-2xl font-bold tracking-tight">
+        <h2 className="text-xl font-bold sm:text-2xl tracking-tight">
           {failed ? "This PDF couldn't be read" : "Your teacher is reading this PDF"}
         </h2>
         <p className="mt-2 text-muted-foreground">

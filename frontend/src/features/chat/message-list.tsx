@@ -11,7 +11,7 @@ import { groupByPage, type SourcePage } from "./sources";
 
 export function Question({ text }: { text: string }) {
   return (
-    <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-5 py-3 text-primary-foreground break-words whitespace-pre-wrap">
+    <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-4 py-2.5 text-[0.9375rem] sm:px-5 sm:py-3 sm:text-base text-primary-foreground break-words whitespace-pre-wrap">
       {text}
     </p>
   );

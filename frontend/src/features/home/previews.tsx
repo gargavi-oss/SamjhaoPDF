@@ -13,7 +13,7 @@ interface PreviewProps {
 
 function Preview({ label, className, children }: PreviewProps) {
   return (
-    <div role="img" aria-label={label} className={cn("rounded-2xl border bg-card p-5 sm:p-7", className)}>
+    <div role="img" aria-label={label} className={cn("rounded-xl border bg-card p-4 text-sm sm:rounded-2xl sm:p-7 sm:text-base", className)}>
       {children}
     </div>
   );
@@ -24,14 +24,14 @@ const PATH = ["What osmosis is", "Which way the water goes", "Osmosis in plants"
 function PathSteps() {
   return (
     <>
-      <p className="mb-2 text-sm text-muted-foreground">2 of 4 done</p>
-      <Progress value={50} className="mb-4 h-2" />
-      <ul className="grid gap-3">
+      <p className="mb-2 text-xs text-muted-foreground sm:text-sm">2 of 4 done</p>
+      <Progress value={50} className="mb-3 h-1.5 sm:mb-4 sm:h-2" />
+      <ul className="grid gap-2 sm:gap-3">
         {PATH.map((title, i) => (
           <li key={title} className="flex items-center gap-3">
             <span
               className={cn(
-                "flex size-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold",
+                "flex size-6 shrink-0 sm:size-7 items-center justify-center rounded-full border-2 text-xs font-bold",
                 i < 2 && "border-primary bg-primary text-primary-foreground",
                 i === 2 && "border-highlight text-highlight",
               )}
@@ -72,7 +72,7 @@ export function LessonsPreview() {
 
 function Question({ children }: { children: string }) {
   return (
-    <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-5 py-3 text-primary-foreground">
+    <p className="ml-auto w-fit max-w-[85%] rounded-xl rounded-br-sm bg-primary px-3.5 py-2 sm:rounded-2xl sm:rounded-br-sm sm:px-5 sm:py-3 text-primary-foreground">
       {children}
     </p>
   );
@@ -82,14 +82,14 @@ export function CitedPreview() {
   return (
     <Preview label="Example: an answer with its page number, next to the passage from that page.">
       <Question>Why do salted cucumbers go soft?</Question>
-      <p className="mt-5 leading-relaxed">
+      <p className="mt-3 leading-relaxed sm:mt-5">
         Salt pulls water out of the cucumber's cells. Without that water the cells lose their
         firmness, a bit like a balloon losing air.{" "}
-        <span className="rounded-full bg-primary/12 px-2 py-0.5 text-sm font-medium text-primary">42</span>
+        <span className="rounded-full bg-primary/12 px-2 py-0.5 text-xs font-medium text-primary sm:text-sm">42</span>
       </p>
-      <div className="mt-5 flex gap-5 rounded-lg border bg-card p-5">
-        <p className="text-4xl leading-none font-bold tracking-tighter text-highlight">42</p>
-        <p className="text-sm leading-relaxed text-muted-foreground">
+      <div className="mt-3 flex gap-3 rounded-lg border bg-card p-3 sm:mt-5 sm:gap-5 sm:p-5">
+        <p className="text-2xl leading-none sm:text-4xl font-bold tracking-tighter text-highlight">42</p>
+        <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
           Immersion of plant tissue in a hypertonic medium consequently results in loss of turgor.
         </p>
       </div>
@@ -101,10 +101,10 @@ export function MissingPreview() {
   return (
     <Preview label="Example: a question that the PDF doesn't answer. The app says so before it helps.">
       <Question>Who discovered osmosis?</Question>
-      <p className="mt-5 w-fit rounded-lg border border-highlight/60 bg-card px-4 py-3 text-sm">
+      <p className="mt-3 w-fit rounded-md border border-highlight/60 bg-card px-3 py-2 text-xs sm:mt-5 sm:rounded-lg sm:px-4 sm:py-3 sm:text-sm">
         Not in this PDF. This answer is general knowledge.
       </p>
-      <p className="mt-4 leading-relaxed">
+      <p className="mt-3 leading-relaxed sm:mt-4">
         Jean-Antoine Nollet described it in 1748. He saw water pass through a pig's bladder into
         alcohol, but not the other way.
       </p>

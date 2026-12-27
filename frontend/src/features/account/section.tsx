@@ -8,7 +8,7 @@ interface Props {
 
 export function Section({ title, text, children }: Props) {
   return (
-    <section className="@container rounded-2xl border bg-card p-6 sm:p-8">
+    <section className="@container rounded-2xl border bg-card p-4 sm:p-8">
       <div className="grid gap-6 @2xl:grid-cols-[1fr_1.3fr] @2xl:gap-12">
         <div>
           <h2 className="text-lg font-bold tracking-tight">{title}</h2>

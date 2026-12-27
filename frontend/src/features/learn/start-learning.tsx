@@ -17,18 +17,18 @@ interface Props {
 /** The first page of a book, before its lessons exist. */
 export function StartLearning({ doc, planning, error, languageSelect, onStart }: Props) {
   return (
-    <div className="mx-auto flex max-w-3xl flex-col items-start gap-8 py-2 sm:flex-row sm:items-center sm:gap-14 sm:py-14">
+    <div className="mx-auto flex max-w-3xl flex-col items-start gap-5 py-0 sm:py-2 sm:flex-row sm:items-center sm:gap-14 sm:py-14">
       <BookCover
         title={titleFrom(doc.filename)}
         seed={doc.id}
         footer={pageCount(doc.page_count)}
-        className={cn("w-40 shrink-0 sm:w-60", planning && "animate-breathe")}
+        className={cn("w-28 shrink-0 sm:w-60", planning && "animate-breathe")}
       />
       <div className="w-full">
-        <h2 className="text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
+        <h2 className="text-2xl leading-tight font-bold tracking-tight sm:text-4xl">
           {planning ? "Planning your lessons" : "Ready when you are"}
         </h2>
-        <p className="mt-3 max-w-md text-lg text-muted-foreground">
+        <p className="mt-2 max-w-md text-sm sm:mt-3 sm:text-lg text-muted-foreground">
           {planning
             ? "Your teacher is looking through the pages and splitting them into lessons."
             : "Your teacher splits this PDF into lessons and explains every part, with examples and questions to check yourself."}

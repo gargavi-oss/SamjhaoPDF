@@ -47,8 +47,8 @@ export function AuthForm({ title, action, submit, footer, children }: Props) {
           <Logo />
         </header>
         <main className="mx-auto my-auto w-full max-w-md px-5 py-10 sm:px-8">
-          <h1 className="text-4xl font-bold tracking-tight">{title}</h1>
-          <p className="mt-3 mb-8 text-muted-foreground">{footer}</p>
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
+          <p className="mt-2 mb-6 sm:mt-3 sm:mb-8 text-muted-foreground">{footer}</p>
           <GoogleButton onCredential={(credential) => run(() => api.logInWithGoogle(credential))} />
           <div className="my-6 flex items-center gap-3 text-sm text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
             or with your email

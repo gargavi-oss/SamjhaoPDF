@@ -28,7 +28,7 @@ export const AnswerText = memo(function AnswerText({
   large,
 }: Props) {
   return (
-    <div className={cn("prose-answer leading-relaxed", large && "text-[1.0625rem] leading-[1.75]")}>
+    <div className={cn("prose-answer text-[0.9375rem] leading-relaxed sm:text-base", large && "leading-[1.7] sm:text-[1.0625rem] sm:leading-[1.75]")}>
       {/* No images or real links: the text comes from an AI that read someone's PDF. */}
       <Markdown
         remarkPlugins={[remarkGfm, remarkMath]}

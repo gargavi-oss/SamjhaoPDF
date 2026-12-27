@@ -121,7 +121,7 @@ function OpenDeck({ deck }: { deck: api.Deck }) {
         </div>
       }
     >
-      <p className="-mt-4 mb-6 text-muted-foreground">
+      <p className="-mt-2 mb-4 text-sm text-muted-foreground">
         {deck.basis === "general" ? (
           "Not in your PDFs. These cards are from the AI's general knowledge."
         ) : pdf ? (
@@ -144,7 +144,7 @@ function OpenDeck({ deck }: { deck: api.Deck }) {
         onFlip={() => setFlipped(!flipped)}
       />
 
-      <div className="mt-6 flex items-center gap-4">
+      <div className="mt-4 flex items-center gap-4 sm:mt-6">
         <Button
           variant="outline"
           size="icon"
@@ -172,8 +172,8 @@ function OpenDeck({ deck }: { deck: api.Deck }) {
       </div>
 
       {deck.points.length > 0 && (
-        <section className="mt-10 rounded-3xl border bg-card p-6 sm:p-10">
-          <h2 className="mb-5 text-xl font-bold tracking-tight">In short</h2>
+        <section className="mt-6 rounded-2xl border bg-card p-4 text-sm sm:mt-10 sm:rounded-3xl sm:text-base sm:p-10">
+          <h2 className="mb-3 text-lg font-bold sm:mb-5 sm:text-xl tracking-tight">In short</h2>
           <ul className="grid gap-3">
             {deck.points.map((point) => (
               <li key={point} className="flex gap-3 leading-relaxed">

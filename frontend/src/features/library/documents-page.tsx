@@ -20,7 +20,7 @@ import { useLibrary } from "./library-context";
 import { UploadProgress } from "./upload-progress";
 
 const ROWS = 48;
-const SHELF = "grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 sm:gap-x-7";
+const SHELF = "grid grid-cols-3 gap-x-3.5 gap-y-5 sm:gap-y-8 md:grid-cols-4 xl:grid-cols-5 sm:gap-x-7";
 
 function greeting() {
   const hour = new Date().getHours();
@@ -62,17 +62,17 @@ export default function DocumentsPage() {
         {docs?.length === 0 && <FirstSteps />}
 
         {!!docs?.length && (
-          <section aria-label="Your library" className="mt-12">
-            <div className="mb-6 flex flex-wrap items-center gap-3">
-              <div className="mr-auto">
-                <h2 className="text-xl font-bold tracking-tight">Your library</h2>
+          <section aria-label="Your library" className="mt-7 sm:mt-12">
+            <div className="mb-4 sm:mb-6 flex flex-wrap items-center gap-3">
+              <div className="mr-auto w-full sm:w-auto">
+                <h2 className="text-lg font-bold tracking-tight sm:text-xl">Your library</h2>
                 <p role="status" className="mt-0.5 text-sm text-muted-foreground">
                   {docs.length.toLocaleString()} {docs.length === 1 ? "PDF" : "PDFs"}
                   {reading > 0 && `, ${reading.toLocaleString()} still being read`}
                 </p>
               </div>
               {docs.length > 5 && (
-                <div className="relative w-full sm:w-64">
+                <div className="relative min-w-0 flex-1 sm:w-64 sm:flex-none">
                   <Search
                     aria-hidden
                     className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"

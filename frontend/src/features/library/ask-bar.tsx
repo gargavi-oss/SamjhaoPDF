@@ -16,16 +16,16 @@ export function AskBar() {
 
   return (
     <form onSubmit={submit} className="relative">
-      <MessagesSquare className="absolute top-1/2 left-5 size-5 -translate-y-1/2 text-highlight" aria-hidden />
+      <MessagesSquare className="absolute top-1/2 left-4 size-4.5 sm:left-5 sm:size-5 -translate-y-1/2 text-highlight" aria-hidden />
       <Input
         aria-label="Ask all your PDFs"
         placeholder="Ask all your PDFs"
         maxLength={2000}
         value={question}
         onChange={(event) => setQuestion(event.target.value)}
-        className="h-15 rounded-2xl pr-16 pl-13 text-lg md:text-lg"
+        className="h-12 rounded-xl pr-13 pl-11 text-base sm:h-15 sm:rounded-2xl sm:pr-16 sm:pl-13 sm:text-lg"
       />
-      <Button size="icon" aria-label="Ask" disabled={!question.trim()} className="absolute top-2 right-2">
+      <Button size="icon" aria-label="Ask" disabled={!question.trim()} className="absolute top-0.5 right-0.5 rounded-[18px] sm:top-2 sm:right-2 sm:rounded-md">
         <ArrowUp />
       </Button>
     </form>

@@ -17,13 +17,13 @@ export function ContinueCard({ doc }: { doc: Doc }) {
   return (
     <section
       aria-label="Continue learning"
-      className="flex items-center gap-6 rounded-3xl bg-sidebar p-5 text-sidebar-foreground sm:gap-8 sm:p-7"
+      className="flex items-center gap-4 rounded-2xl bg-sidebar p-4 sm:rounded-3xl text-sidebar-foreground sm:gap-8 sm:p-7"
     >
       <BookCover title={title} seed={doc.id} className="hidden w-28 shrink-0 sm:block" />
       <div className="min-w-0 flex-1">
-        <p className="text-sm text-sidebar-muted">Continue learning</p>
-        <h2 className="mt-1 line-clamp-2 text-2xl font-bold tracking-tight break-words">{title}</h2>
-        <div className="mt-4 flex max-w-sm items-center gap-3 text-sm text-sidebar-muted">
+        <p className="text-xs text-sidebar-muted sm:text-sm">Continue learning</p>
+        <h2 className="mt-0.5 line-clamp-2 text-lg sm:mt-1 sm:text-2xl font-bold tracking-tight break-words">{title}</h2>
+        <div className="mt-2.5 flex max-w-sm sm:mt-4 items-center gap-3 text-sm text-sidebar-muted">
           <Progress
             value={(100 * doc.lessons_done) / doc.lessons_total}
             aria-label="Lessons done"

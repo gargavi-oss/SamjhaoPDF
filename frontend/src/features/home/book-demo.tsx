@@ -47,11 +47,11 @@ export function BookDemo() {
 
   return (
     <section aria-label="Example">
-      <div className="rounded-3xl bg-(--cover-blue) p-2.5 shadow-book sm:p-4">
-        <div className="grid overflow-hidden rounded-[22px] bg-cover-label text-cover-ink md:grid-cols-2">
-          <div className="relative bg-black/5 p-6 pb-14 sm:p-10 sm:pb-16 md:border-r md:border-black/15">
-            <h2 className="mb-5 text-sm font-semibold">In the textbook</h2>
-            <p className="text-base leading-8">
+      <div className="rounded-2xl bg-(--cover-blue) p-1.5 sm:rounded-3xl shadow-book sm:p-4">
+        <div className="grid overflow-hidden rounded-[18px] bg-cover-label sm:rounded-[22px] text-cover-ink md:grid-cols-2">
+          <div className="relative bg-black/5 p-4 pb-10 sm:p-10 sm:pb-16 md:border-r md:border-black/15">
+            <h2 className="mb-2 text-xs font-semibold sm:mb-5 sm:text-sm">In the textbook</h2>
+            <p className="text-[0.8125rem] leading-6 sm:text-base sm:leading-8">
               {PARTS.map((part, i) => (
                 <Fragment key={i}>
                 <span
@@ -65,10 +65,10 @@ export function BookDemo() {
                 </Fragment>
               ))}
             </p>
-            <p className="absolute bottom-6 left-6 text-sm sm:left-10">Page 42</p>
+            <p className="absolute bottom-3.5 left-4 text-xs sm:bottom-6 sm:left-10 sm:text-sm">Page 42</p>
           </div>
-          <div className="p-3 pt-6 sm:p-6 sm:pt-10">
-            <h2 className="mb-3 px-4 text-sm font-semibold">From your teacher</h2>
+          <div className="p-1.5 pt-4 sm:p-6 sm:pt-10">
+            <h2 className="mb-1.5 px-2.5 text-xs font-semibold sm:mb-3 sm:px-4 sm:text-sm">From your teacher</h2>
             <ul className="grid gap-1" lang={language === "hi" ? "hi" : undefined}>
               {PARTS.map((part, i) => (
                 <li key={i}>
@@ -79,7 +79,7 @@ export function BookDemo() {
                     onPointerEnter={() => setActive(i)}
                     onFocus={() => setActive(i)}
                     className={cn(
-                      "w-full rounded-lg px-4 py-3.5 text-left text-lg leading-snug font-medium outline-none transition-colors duration-300 focus-visible:ring-[3px] focus-visible:ring-(--cover-blue)",
+                      "w-full rounded-md px-2.5 py-3 text-left text-sm sm:rounded-lg sm:px-4 sm:py-3.5 sm:text-lg leading-snug font-medium outline-none transition-colors duration-300 focus-visible:ring-[3px] focus-visible:ring-(--cover-blue)",
                       i === active && "bg-(--cover-amber)/45",
                     )}
                   >
@@ -91,8 +91,8 @@ export function BookDemo() {
           </div>
         </div>
       </div>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted-foreground">An example of how SamjhaoPDF explains a textbook page.</p>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 sm:mt-4 sm:gap-3">
+        <p className="text-xs text-muted-foreground sm:text-sm">An example of how SamjhaoPDF explains a textbook page.</p>
         <Tabs value={language} onValueChange={(value) => setLanguage(value as Language)}>
           <TabsList aria-label="Language of the example">
             {LANGUAGES.map(([code, name]) => (

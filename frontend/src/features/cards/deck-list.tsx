@@ -7,7 +7,7 @@ import type { Deck } from "@/lib/api";
 import { titleFrom } from "@/lib/utils";
 import { useDecks } from "./use-decks";
 
-const GRID = "grid gap-5 @md:grid-cols-2 @3xl:grid-cols-3";
+const GRID = "grid grid-cols-2 gap-3 @md:gap-5 @3xl:grid-cols-3";
 
 /** The saved flashcards, of one PDF or all. */
 export function DeckList({ documentId }: { documentId?: number }) {
@@ -45,12 +45,12 @@ function DeckTile({ deck, showPdf }: { deck: Deck; showPdf: boolean }) {
       <Link
         to={`/flashcards/${deck.id}`}
         style={coverStyle(deck.id)}
-        className="relative flex h-44 items-end overflow-hidden rounded-2xl p-4 shadow-book outline-none transition-transform duration-300 ease-gentle hover:-translate-y-1 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+        className="relative flex h-32 items-end sm:h-44 overflow-hidden rounded-xl p-2 shadow-book sm:rounded-2xl sm:p-4 outline-none transition-transform duration-300 ease-gentle hover:-translate-y-1 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
       >
         <CoverArt seed={deck.id} />
-        <div className="relative w-full min-w-0 rounded-lg bg-cover-label px-4 py-3 text-cover-ink">
-          <p className="line-clamp-2 leading-snug font-semibold break-words">{deck.title}</p>
-          <p className="mt-1 truncate text-sm">
+        <div className="relative w-full min-w-0 rounded-md bg-cover-label px-3 py-2 sm:rounded-lg sm:px-4 sm:py-3 text-cover-ink">
+          <p className="line-clamp-2 text-sm leading-snug sm:text-base font-semibold break-words">{deck.title}</p>
+          <p className="mt-0.5 truncate text-xs sm:mt-1 sm:text-sm">
             {deck.cards.length} {deck.cards.length === 1 ? "card" : "cards"}
             {showPdf && pdf && `, ${titleFrom(pdf.filename)}`}
           </p>

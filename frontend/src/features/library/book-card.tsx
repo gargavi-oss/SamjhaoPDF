@@ -9,7 +9,7 @@ import { isWaiting } from "./library-context";
 /** A PDF on the shelf. */
 export function BookCard({ doc }: { doc: Doc }) {
   return (
-    <li className="group relative grid min-w-0 content-start gap-3 [content-visibility:auto] [contain-intrinsic-size:auto_20rem]">
+    <li className="group relative grid min-w-0 content-start gap-1.5 sm:gap-3 [content-visibility:auto] [contain-intrinsic-size:auto_20rem]">
       <Link
         to={`/documents/${doc.id}`}
         title={doc.filename}
@@ -23,8 +23,8 @@ export function BookCard({ doc }: { doc: Doc }) {
           )}
         </BookCover>
       </Link>
-      <div className="flex items-start gap-1 text-sm">
-        <div className="min-w-0 flex-1 pt-2.5">
+      <div className="flex items-start text-xs sm:gap-1 sm:text-sm">
+        <div className="min-w-0 flex-1 pt-3">
           <DocumentProgress doc={doc} />
         </div>
         <DocumentMenu doc={doc} className="-mr-2" />

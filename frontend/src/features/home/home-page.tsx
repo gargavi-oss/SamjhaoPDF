@@ -65,16 +65,16 @@ export function HomePage() {
   return (
     <SiteFrame>
       <main>
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-10 pb-20 sm:px-11 sm:pt-14 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pb-28">
+        <section className="mx-auto grid max-w-6xl items-center gap-7 px-5 pt-6 pb-12 sm:gap-12 sm:px-11 sm:pt-14 sm:pb-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pb-28">
           <div>
-            <h1 className="text-5xl leading-[1.05] font-bold tracking-tighter sm:text-6xl xl:text-7xl">
+            <h1 className="text-4xl leading-[1.08] font-bold tracking-tighter sm:text-6xl xl:text-7xl">
               Any PDF, explained by your own teacher
             </h1>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground sm:text-xl">
+            <p className="mt-4 max-w-lg leading-relaxed text-muted-foreground sm:mt-6 sm:text-xl">
               SamjhaoPDF turns your textbooks, notes and papers into lessons in simple words, answers your
               questions, and always shows you the page.
             </p>
-            {start("mt-9")}
+            {start("mt-6 sm:mt-9")}
           </div>
           <div className="relative sm:pb-10 sm:pl-10 lg:pl-0">
             <Photo
@@ -82,35 +82,35 @@ export function HomePage() {
               alt="An open book next to glasses and a cup of coffee"
               sizes="(min-width: 1024px) 32rem, 100vw"
               eager
-              className="aspect-[4/3] rounded-3xl shadow-book lg:aspect-[6/7]"
+              className="aspect-[2/1] rounded-2xl shadow-book sm:aspect-[4/3] sm:rounded-3xl lg:aspect-[6/7]"
               imageClassName="object-[60%_50%]"
             />
             <LessonPathPreview className="absolute bottom-0 left-0 hidden w-72 animate-breathe sm:block lg:-left-12" />
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-11 sm:pb-28">
-          <h2 className="mb-10 max-w-2xl text-3xl font-bold tracking-tight sm:text-5xl">
+        <section className="mx-auto max-w-6xl px-5 pb-12 sm:px-11 sm:pb-28">
+          <h2 className="mb-5 max-w-2xl text-2xl sm:mb-10 font-bold tracking-tight sm:text-5xl">
             From textbook language to yours
           </h2>
           <BookDemo />
         </section>
 
         <section className="bg-sidebar text-sidebar-foreground">
-          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-11 sm:py-28">
-            <h2 className="mb-12 max-w-2xl text-3xl font-bold tracking-tight sm:text-5xl">
+          <div className="mx-auto max-w-6xl px-5 py-12 sm:px-11 sm:py-28">
+            <h2 className="mb-6 max-w-2xl text-2xl sm:mb-12 font-bold tracking-tight sm:text-5xl">
               For everything you have to read
             </h2>
-            <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4">
               {USES.map(([title, text, photo]) => (
                 <li key={title}>
                   <Photo
                     name={photo}
-                    sizes="(min-width: 1024px) 16rem, (min-width: 640px) 50vw, 100vw"
-                    className="aspect-[4/3] rounded-2xl lg:aspect-[4/5]"
+                    sizes="(min-width: 1024px) 16rem, 50vw"
+                    className="aspect-[3/2] rounded-lg sm:aspect-[4/3] sm:rounded-2xl lg:aspect-[4/5]"
                   />
-                  <h3 className="mt-5 text-xl font-bold tracking-tight">{title}</h3>
-                  <p className="mt-1.5 text-sidebar-muted">{text}</p>
+                  <h3 className="mt-3 leading-snug font-bold tracking-tight sm:mt-5 sm:text-xl">{title}</h3>
+                  <p className="mt-1 text-sm text-sidebar-muted sm:mt-1.5 sm:text-base">{text}</p>
                 </li>
               ))}
             </ul>
@@ -118,7 +118,7 @@ export function HomePage() {
         </section>
 
         <Band id="how" title="From upload to understanding">
-          <div className="grid gap-16 sm:gap-24">
+          <div className="grid gap-10 sm:gap-24">
             <Feature
               title="Lessons, not a summary"
               text="Every part of the PDF is explained in detail, with examples and questions to check yourself. Turn any lesson or topic into flashcards, and download them as a picture."
@@ -139,16 +139,16 @@ export function HomePage() {
         </Band>
 
         <Band id="price" title="Price">
-          <div className="grid gap-10 rounded-3xl border bg-card p-7 sm:p-12 md:grid-cols-2">
+          <div className="grid gap-6 rounded-2xl border bg-card p-5 sm:gap-10 sm:rounded-3xl sm:p-12 md:grid-cols-2">
             <div>
-              <p className="text-6xl font-bold tracking-tighter">Free</p>
-              <p className="mt-3 max-w-xs text-muted-foreground">No card needed. There is only one plan for now.</p>
-              {start("mt-8")}
+              <p className="text-4xl font-bold tracking-tighter sm:text-6xl">Free</p>
+              <p className="mt-2 max-w-xs text-sm text-muted-foreground sm:mt-3 sm:text-base">No card needed. There is only one plan for now.</p>
+              {start("mt-5 sm:mt-8")}
             </div>
-            <ul className="grid content-center gap-4 text-lg">
+            <ul className="grid content-center gap-2.5 text-sm sm:gap-4 sm:text-lg">
               {included.map((item) => (
                 <li key={item} className="flex gap-3">
-                  <Check className="mt-0.5 size-5 shrink-0 text-primary" />
+                  <Check className="size-4.5 shrink-0 text-primary sm:mt-0.5 sm:size-5" />
                   {item}
                 </li>
               ))}
@@ -157,11 +157,11 @@ export function HomePage() {
         </Band>
 
         <Band id="questions" title="Questions">
-          <Accordion type="single" collapsible className="rounded-3xl border bg-card px-6 sm:px-10">
+          <Accordion type="single" collapsible className="rounded-2xl border bg-card px-4 sm:rounded-3xl sm:px-10">
             {QUESTIONS.map(([question, answer]) => (
               <AccordionItem key={question} value={question}>
-                <AccordionTrigger className="py-6 text-lg font-semibold">{question}</AccordionTrigger>
-                <AccordionContent className="max-w-2xl pb-6 text-base leading-relaxed text-muted-foreground">
+                <AccordionTrigger className="py-4 text-base font-semibold sm:py-6 sm:text-lg">{question}</AccordionTrigger>
+                <AccordionContent className="max-w-2xl pb-4 text-sm leading-relaxed sm:pb-6 sm:text-base text-muted-foreground">
                   {answer}
                 </AccordionContent>
               </AccordionItem>
@@ -169,18 +169,18 @@ export function HomePage() {
           </Accordion>
         </Band>
 
-        <div className="mx-auto max-w-6xl px-5 pb-20 sm:px-11 sm:pb-28">
+        <div className="mx-auto max-w-6xl px-5 pb-12 sm:px-11 sm:pb-28">
           <Photo
             name="mountains"
             sizes="(min-width: 1152px) 66rem, 100vw"
-            className="rounded-3xl bg-(--cover-navy)"
+            className="rounded-2xl bg-(--cover-navy) sm:rounded-3xl"
             imageClassName="object-[50%_72%]"
           >
-            <div className="bg-linear-to-r from-cover-ink/85 via-cover-ink/60 to-cover-ink/20 px-7 py-16 text-cover-label sm:px-14 sm:py-24">
-              <h2 className="max-w-lg text-4xl leading-tight font-bold tracking-tight sm:text-5xl">
+            <div className="bg-linear-to-r from-cover-ink/85 via-cover-ink/60 to-cover-ink/20 px-5 py-9 text-cover-label sm:px-14 sm:py-24">
+              <h2 className="max-w-lg text-2xl leading-tight font-bold tracking-tight sm:text-5xl">
                 Understand your next PDF today
               </h2>
-              {start("mt-8 bg-cover-label text-cover-ink hover:bg-cover-label/85")}
+              {start("mt-5 sm:mt-8 bg-cover-label text-cover-ink hover:bg-cover-label/85")}
             </div>
           </Photo>
         </div>
@@ -191,8 +191,8 @@ export function HomePage() {
 
 function Band({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} className="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 sm:px-11 sm:py-24">
-      <h2 className="mb-10 text-3xl font-bold tracking-tight sm:mb-14 sm:text-5xl">{title}</h2>
+    <section id={id} className="mx-auto max-w-6xl scroll-mt-24 px-5 py-10 sm:px-11 sm:py-24">
+      <h2 className="mb-6 text-2xl font-bold tracking-tight sm:mb-14 sm:text-5xl">{title}</h2>
       {children}
     </section>
   );
@@ -207,10 +207,10 @@ interface FeatureProps {
 
 function Feature({ title, text, preview, flip }: FeatureProps) {
   return (
-    <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-20">
+    <div className="grid items-center gap-4 sm:gap-8 lg:grid-cols-2 lg:gap-20">
       <div className={cn(flip && "lg:order-last")}>
-        <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h3>
-        <p className="mt-4 max-w-md text-lg text-muted-foreground">{text}</p>
+        <h3 className="text-lg font-bold tracking-tight sm:text-3xl">{title}</h3>
+        <p className="mt-1.5 max-w-md text-sm leading-relaxed text-muted-foreground sm:mt-4 sm:text-lg">{text}</p>
       </div>
       {preview}
     </div>

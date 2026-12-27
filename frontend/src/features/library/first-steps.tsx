@@ -10,22 +10,22 @@ export function FirstSteps() {
   const { addSample } = useAddPdfs();
   const busy = uploads.total > 0;
   return (
-    <section className="grid items-center gap-10 overflow-hidden rounded-3xl border bg-card p-7 sm:p-12 lg:grid-cols-[1.3fr_1fr]">
+    <section className="grid items-center gap-10 overflow-hidden rounded-2xl border bg-card p-5 sm:rounded-3xl sm:p-12 lg:grid-cols-[1.3fr_1fr]">
       <div>
-        <h2 className="text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
+        <h2 className="text-2xl leading-tight font-bold tracking-tight sm:text-4xl">
           Add a PDF you want to understand
         </h2>
-        <p className="mt-4 max-w-md text-lg text-muted-foreground">
+        <p className="mt-2 max-w-md text-sm sm:mt-4 sm:text-lg text-muted-foreground">
           A chapter, lecture notes, a paper or a contract. Your teacher turns it into lessons. You can
           also drop files anywhere on this page.
         </p>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-5 flex flex-wrap gap-2 sm:mt-8 sm:gap-3">
           <AddButton size="lg">Choose a PDF</AddButton>
           <Button size="lg" variant="outline" onClick={addSample} disabled={busy}>
             Try a sample
           </Button>
         </div>
-        <p className="mt-5 text-sm text-muted-foreground">
+        <p className="mt-4 text-xs sm:mt-5 sm:text-sm text-muted-foreground">
           Up to 20 MB each. Text goes to Google's AI, so don't add anything confidential.
         </p>
       </div>

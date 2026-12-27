@@ -45,7 +45,7 @@ export function LearnView({ doc, onOpenPage, onAsk }: Props) {
 
   if (!lesson) {
     return (
-      <div className="min-w-0 flex-1 overflow-y-auto px-5 py-8 sm:px-10">
+      <div className="min-w-0 flex-1 overflow-y-auto px-4 py-5 sm:px-10 sm:py-8">
         {lessons ? (
           <StartLearning
             doc={doc}
@@ -82,8 +82,8 @@ export function LearnView({ doc, onOpenPage, onAsk }: Props) {
         <LessonPath lessons={lessons} position={position} onOpen={open} />
       </nav>
       <div ref={page} className="min-w-0 flex-1 overflow-y-auto px-3 py-5 sm:px-10 sm:py-10">
-        <div className="mx-auto mb-5 grid max-w-3xl gap-3 sm:grid-cols-[1fr_11rem] xl:hidden">
-          <div className="sm:col-span-2">
+        <div className="mx-auto mb-5 grid max-w-3xl grid-cols-[1fr_9rem] gap-2 sm:grid-cols-[1fr_11rem] sm:gap-3 xl:hidden">
+          <div className="col-span-2">
             <LessonProgress lessons={lessons} />
           </div>
           <Select value={String(position)} onValueChange={(value) => open(Number(value))}>

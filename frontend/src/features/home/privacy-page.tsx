@@ -27,10 +27,10 @@ export function PrivacyPage() {
   return (
     <SiteFrame>
       <main className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">What happens to your data</h1>
+        <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">What happens to your data</h1>
         <div className="mt-10 grid gap-4">
           {SECTIONS.map(([title, text]) => (
-            <section key={title} className="rounded-2xl border bg-card p-6 sm:p-8">
+            <section key={title} className="rounded-xl border bg-card p-4 text-sm sm:rounded-2xl sm:p-8 sm:text-base">
               <h2 className="text-lg font-bold tracking-tight">{title}</h2>
               <p className="mt-2 leading-relaxed text-muted-foreground">{text}</p>
             </section>

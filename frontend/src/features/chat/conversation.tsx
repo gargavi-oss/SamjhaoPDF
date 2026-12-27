@@ -48,26 +48,26 @@ export function Conversation({ doc, startWith, onOpenPage }: Props) {
 
   return (
     <>
-      <div className="flex-1 overflow-y-auto px-5 py-8 sm:px-8">
-        <div className="mx-auto grid max-w-3xl gap-8">
+      <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-8 sm:py-8">
+        <div className="mx-auto grid max-w-3xl gap-6 sm:gap-8">
           {messages?.length === 0 && !pending && (
-            <div className="py-6 sm:py-14">
-              <h2 className="text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
+            <div className="py-2 sm:py-14">
+              <h2 className="text-2xl leading-tight font-bold tracking-tight sm:text-4xl">
                 What should I explain?
               </h2>
-              <p className="mt-3 max-w-md text-lg text-muted-foreground">
+              <p className="mt-2 max-w-md text-sm sm:mt-3 sm:text-lg text-muted-foreground">
                 {doc
                   ? "Ask about any topic, word or page. I explain it until it makes sense."
                   : "I look through your whole library and show you which PDF each answer comes from."}
               </p>
               {doc && (
-                <div className="mt-7 grid gap-2 sm:grid-cols-3">
+                <div className="mt-5 grid gap-2 sm:mt-7 sm:grid-cols-3">
                   {SUGGESTIONS.map((text) => (
                     <button
                       key={text}
                       type="button"
                       onClick={() => send(text)}
-                      className="rounded-lg border bg-card p-4 text-left leading-snug font-medium outline-none transition-colors hover:border-primary focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                      className="rounded-lg border bg-card p-3 text-left text-sm sm:p-4 sm:text-base leading-snug font-medium outline-none transition-colors hover:border-primary focus-visible:ring-[3px] focus-visible:ring-ring/50"
                     >
                       {text}
                     </button>

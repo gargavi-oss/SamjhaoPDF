@@ -28,11 +28,11 @@ export function LessonView(props: Props) {
     props;
   return (
     <article className="mx-auto max-w-3xl">
-      <div className="rounded-3xl border bg-card px-5 py-8 sm:px-12 sm:py-12">
+      <div className="rounded-2xl border bg-card px-4 py-5 sm:rounded-3xl sm:px-12 sm:py-12">
         <p className="text-sm text-muted-foreground">
           Lesson {lesson.position} of {total}, {pageRange(lesson).toLowerCase()}
         </p>
-        <h2 className="mt-2 mb-8 text-3xl leading-tight font-bold tracking-tight break-words sm:text-4xl">
+        <h2 className="mt-1.5 mb-5 text-2xl sm:mt-2 sm:mb-8 leading-tight font-bold tracking-tight break-words sm:text-4xl">
           {lesson.title}
         </h2>
         {draft ? (
@@ -108,8 +108,8 @@ export function LessonView(props: Props) {
             </div>
           </div>
           {finished && (
-            <section className="mt-8 animate-rise rounded-3xl bg-sidebar p-7 text-sidebar-foreground sm:p-10">
-              <h3 className="text-2xl font-bold tracking-tight">You've finished every lesson</h3>
+            <section className="mt-8 animate-rise rounded-2xl bg-sidebar p-5 sm:rounded-3xl text-sidebar-foreground sm:p-10">
+              <h3 className="text-xl sm:text-2xl font-bold tracking-tight">You've finished every lesson</h3>
               <p className="mt-2 max-w-md text-sidebar-muted">
                 The best way to remember it is to test yourself now, and again in a few days.
               </p>
